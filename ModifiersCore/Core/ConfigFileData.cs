@@ -15,11 +15,12 @@ internal class ConfigFileData {
         if (File.Exists(ConfigPath)) {
             var text = File.ReadAllText(ConfigPath);
             try {
-                Instance = JsonConvert.DeserializeObject<ConfigFileData>(text)!;
+                var instance = JsonConvert.DeserializeObject<ConfigFileData>(text);
+                Instance = instance ?? throw new Exception("A deserialized instance was null");
                 Plugin.Log.Debug("Config loaded.");
                 return;
             } catch (Exception ex) {
-                Plugin.Log.Error($"Failed to load config\n{ex}");
+                Plugin.Log.Error($"Failed to load config (default will be used)\n{ex}");
             }
         }
         Instance = new();
